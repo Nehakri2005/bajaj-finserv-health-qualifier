@@ -17,6 +17,7 @@ public class WebhookappApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        try{
         RestTemplate restTemplate = new RestTemplate();
 
     String url = "https://bfhldevapigw.healthrx.co.in/hiring/generateWebhook/JAVA";
@@ -39,7 +40,7 @@ public class WebhookappApplication implements CommandLineRunner {
     System.out.println("Token: " + token);
 
     // SQL solution
-    String finalQuery = "SELECT p.AMOUNT AS SALARY,CONCAT(e.FIRST_NAME, ' ', e.LAST_NAME) AS NAME,TIMESTAMPDIFF(YEAR, e.DOB, CURDATE()) AS AGE,d.DEPARTMENT_NAMEFROM PAYMENTS pJOIN EMPLOYEE e ON p.EMP_ID = e.EMP_IDJOIN DEPARTMENT d ON e.DEPARTMENT = d.DEPARTMENT_IDWHERE DAY(p.PAYMENT_TIME) != 1ORDER BY p.AMOUNT DESCLIMIT 1;";
+    String finalQuery = "SELECT p.AMOUNT AS SALARY, CONCAT(e.FIRST_NAME, ' ', e.LAST_NAME) AS NAME, TIMESTAMPDIFF(YEAR, e.DOB, CURDATE()) AS AGE, d.DEPARTMENT_NAME FROM PAYMENTS p JOIN EMPLOYEE e ON p.EMP_ID = e.EMP_ID JOIN DEPARTMENT d ON e.DEPARTMENT = d.DEPARTMENT_ID WHERE DAY(p.PAYMENT_TIME) != 1 ORDER BY p.AMOUNT DESC LIMIT 1;";
 
     // Send answer
     HttpHeaders headers = new HttpHeaders();
@@ -54,5 +55,9 @@ public class WebhookappApplication implements CommandLineRunner {
     restTemplate.postForEntity(webhook, entity, String.class);
 
     System.out.println("Submitted Successfully!");
+        } catch (Exception e) {
+        e.printStackTrace();
+    }
+
     }
 }
